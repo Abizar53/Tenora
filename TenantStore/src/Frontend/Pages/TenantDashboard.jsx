@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import {useNavigate} from "react-router-dom"  //lets you navigate between pages programmatically.
 import "../CSS_files/TenantDashboard.css"
 import ChatLayout from "./ChatBot/ChatLayout";
-
+import { calculateDashboardAnalytics } from "../utils/dashboardAnalytics.js";
 function TenantDashboard(){
     const navigate=useNavigate() 
     const [products, setProducts] = useState([]);    //products received from the backend
@@ -96,37 +96,10 @@ function TenantDashboard(){
     fetchEnquiries();
 }, []);
 
-    // enquiry calculation
-    const totalEnquiries = enquiries.length;
-
-    const newEnquiries = enquiries.filter(
-        enquiry => enquiry.status === "New"
-    ).length;
-
-    const contactedEnquiries = enquiries.filter(
-        enquiry => enquiry.status === "Contacted"
-    ).length;
-
-    const inProgressEnquiries = enquiries.filter(
-        enquiry => enquiry.status === "In-Progress"
-    ).length;
-
-    const pendingEnquiries = enquiries.filter(
-        enquiry => enquiry.status === "Pending"
-    ).length;
-
-    const resolvedEnquiries = enquiries.filter(
-        enquiry => enquiry.status === "Resolved"
-    ).length;
-
-    const totalProducts = products.length;
-
-
-
-    const activeProducts = products.filter(
-        (product) => product.isAvailable === true
-    ).length;
-
+    const analytics= calculateDashboardAnalytics(products, enquiries)   // get calculation from another folder 
+    const {totalProducts,activeProducts,inactiveProducts,totalEnquiries,
+    newEnquiries,pendingEnquiries,inProgressEnquiries,contactedEnquiries,
+    resolvedEnquiries} = analytics
 
     
    const [tenant] = useState(() => {
