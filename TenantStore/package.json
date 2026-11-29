@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start": "node ./src/Backend/server.js"
+    "start": "nodemon ./src/Backend/server.js"
   },
   "dependencies": {
     "busboy": "^1.6.0",
