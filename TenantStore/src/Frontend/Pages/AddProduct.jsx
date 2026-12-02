@@ -12,6 +12,7 @@ function AddProduct() {
     shortDescription: "",
     category: "",
     description: "",
+    mrp: "",
     price: "",
     currency: "INR",
     stock: "",
@@ -76,6 +77,19 @@ function AddProduct() {
 async function handleSubmit(event) {
   event.preventDefault();
   setMessage("");
+  // this validation happends before cloudinary upload also sending data to backend to reduce server load and improve user experience
+  const mrp = Number(product.mrp);
+  const price = Number(product.price);
+
+  if (!Number.isFinite(mrp) || !Number.isFinite(price) || mrp <= 0 || price <= 0) {
+      setMessage("Please enter valid MRP and selling price.");
+      return;
+  }
+
+  if (price > mrp) {
+      setMessage("Selling price cannot be greater than MRP.");
+      return;
+  }
 
   try {
     const token  = sessionStorage.getItem("token");
@@ -154,6 +168,7 @@ console.log("Product data being sent:", productData);
     shortDescription: "",
     category: "",
     description: "",
+    mrp: "",
     price: "",
     currency: "INR",
     stock: "",
@@ -303,16 +318,30 @@ function handleApplySuggestion(field, value) {
           <h3>Pricing and Inventory</h3>
 
           <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="mrp">MRP (Original Price) *</label>
+              <input
+                id="mrp"
+                name="mrp"
+                type="number"
+                placeholder="999"
+                min="10"
+                step="10"
+                value={product.mrp}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
             <div className="form-group">
-              <label htmlFor="price">Price *</label>
+              <label htmlFor="price">Selling Price *</label>
               <input
                 id="price"
                 name="price"
                 type="number"
-                placeholder="999"
+                placeholder="799"
                 min="10"
-                step="1"
+                step="10"
                 value={product.price}
                 onChange={handleChange}
                 required
