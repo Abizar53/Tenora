@@ -23,6 +23,7 @@ function validateProduct(product) {
         "name",
         "shortDescription",
         "description",
+        "mrp",
         "price",
         "currency",
         "imageUrl",
@@ -73,6 +74,7 @@ function validateProduct(product) {
 
             // Number validation
             else if ([
+                "mrp",
                 "price",
                 "stock",
                 "weightGrams"
@@ -89,10 +91,10 @@ function validateProduct(product) {
                     };
                 }
 
-                if (field === "price" && value <= 0) {
+                if (["mrp","price"].includes(field) && value <= 0) {
                     return {
                         valid: false,
-                        message: "Price must be greater than zero."
+                        message: `${field} must be greater than zero`
                     };
                 }
 
@@ -219,6 +221,21 @@ function validateProduct(product) {
 
                 updatedFields[`dimensions.${dimension}`] = value;
             }
+        }
+    }
+    // Validate MRP and selling price together
+    if (
+        Object.hasOwn(updatedFields, "mrp") ||
+        Object.hasOwn(updatedFields, "price")
+    ) {
+        const mrp = updatedFields.mrp;
+        const price = updatedFields.price;
+
+        if (mrp !== undefined && price !== undefined && price > mrp) {
+            return {
+                valid: false,
+                message: "Selling price cannot be greater than MRP."
+            };
         }
     }
 
