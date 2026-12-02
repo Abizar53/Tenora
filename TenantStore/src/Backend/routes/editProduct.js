@@ -34,9 +34,6 @@ async function Edit(request,response) {
         try {
             const productData = JSON.parse(body);
            
-
-console.log("Received body:", body);
-console.log("Parsed product data:", productData);
             const resultAfterValidation=validateProduct(productData)
 
              if (!resultAfterValidation.valid) {
@@ -50,7 +47,32 @@ console.log("Parsed product data:", productData);
                 }
 
      // Get validated fields
-        const updatedFields = resultAfterValidation.updatedFields;
+        const updatedFields = resultAfterValidation.updatedFields
+        // Find the existing product belonging to this tenant
+        const existingProduct = await productModel.findOne({
+            _id: productId,
+            tenantId: request.tenant.id
+        });
+
+        if (!existingProduct) {response.writeHead(404, {"Content-Type": "application/json"
+            })
+            response.end(JSON.stringify({ message: "Product not found."
+            }))
+            return
+        }
+
+        // Calculate the final prices after applying the update
+        const finalMrp = updatedFields.mrp ?? existingProduct.mrp
+        const finalPrice = updatedFields.price ?? existingProduct.price
+        // Ensure selling price does not exceed MRP
+        if (finalPrice > finalMrp) {
+            response.writeHead(400, {"Content-Type": "application/json"
+            })
+
+            response.end(JSON.stringify({message: "Selling price cannot be greater than MRP."
+            }))
+            return;
+        }
 
         // Update product in MongoDB
         const updatedProduct = await productModel.findOneAndUpdate(
