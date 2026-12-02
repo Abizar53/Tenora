@@ -24,6 +24,7 @@ export async function addProduct(request,response) {
             : (product.tags || "").split(",");
 
         // Convert numeric fields
+        const mrp = Number(product.price)
         const price = Number(product.price);
         const stock = Number(product.stock);
 
@@ -43,8 +44,11 @@ export async function addProduct(request,response) {
         typeof product.description !== "string" ||
         !product.description.trim() ||
 
-         !Number.isFinite(price) || price <= 0 ||
+        !Number.isFinite(mrp) || mrp <= 0 ||
 
+        !Number.isFinite(price) || price <= 0 ||
+
+        price > mrp ||
           !Number.isInteger(stock) || stock < 0 ||
 
           !Number.isFinite(weightGrams) || weightGrams < 0 ||
@@ -68,7 +72,8 @@ export async function addProduct(request,response) {
       name: product.name.trim(),
       category: product.category.trim(),
       description: product.description.trim(),
-      price: Number(product.price),
+      mrp : mrp,
+      price: price,
       currency: product.currency?.trim() || "INR",
       stock: Number(product.stock),
       // Save the first image separately for backward compatibility
