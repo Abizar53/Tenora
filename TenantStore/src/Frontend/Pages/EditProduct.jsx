@@ -24,6 +24,7 @@ import ChatLayout from "./ChatBot/ChatLayout.jsx";
         shortDescription: existingProduct?.shortDescription || "",
         category: existingProduct?.category || "",
         description: existingProduct?.description || "",
+        mrp: existingProduct?.mrp ?? existingProduct?.price ?? "", // Use MRP if available, otherwise fallback to price
         price: existingProduct?.price ?? "",
         currency: existingProduct?.currency || "INR",
         stock: existingProduct?.stock ?? "",
@@ -135,16 +136,34 @@ async function handleSubmit(event) {
      // Prepare only the fields that have changed
     const fieldsToUpdate = { ...updatedFields }
     // Convert numeric fields from strings to numbers
-   const numericFields = ["price", "stock", "weightGrams"];
-
-console.log("Numeric fields:", numericFields);
-console.log("Updated fields:", fieldsToUpdate);
+   const numericFields = ["mrp", "price", "stock", "weightGrams"];
 
 numericFields.forEach(field => {
     if (Object.hasOwn(fieldsToUpdate, field)) {
         fieldsToUpdate[field] = Number(fieldsToUpdate[field]);
     }
 });
+
+    const finalMrp = Number(product.mrp);
+    const finalPrice = Number(product.price);
+
+    if (
+        !Number.isFinite(finalMrp) ||
+        !Number.isFinite(finalPrice) ||
+        finalMrp <= 0 ||
+        finalPrice <= 0
+    ) {
+        setMessage("Please enter valid MRP and selling price.");
+        return;
+    }
+
+    if (finalPrice > finalMrp) {
+        setMessage("Selling price cannot be greater than MRP.");
+        return;
+    }
+
+
+
         let uploadedImages = [];    
          if (selectedImages.length > 0) {
             const formData = new FormData();
@@ -340,9 +359,21 @@ function handleApplySuggestion(field, value) {
                         <h3>02 — Pricing & Inventory</h3>
 
                         <div className="form-grid">
+                            <div className="form-group">
+                                <label>MRP (Original Price)</label>
+                                <input
+                                    type="number"
+                                    name="mrp"
+                                    value={product.mrp}
+                                    onChange={handleChange}
+                                    min="10"
+                                    step="0.01"
+                                    required
+                                />
+                            </div>
 
                             <div className="form-group">
-                                <label>Price</label>
+                                <label>Selling Price</label>
                                 <input
                                     type="number"
                                     name="price"
@@ -374,7 +405,7 @@ function handleApplySuggestion(field, value) {
                                     value={product.stock}
                                     onChange={handleChange}
                                     min="0"
-                                    step="1"
+                                    step="0.01"
                                     required
                                 />
                             </div>
