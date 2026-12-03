@@ -104,10 +104,16 @@ function ViewProducts() {
         ? product.images.map((image) => image.url)
         : product.imageUrl
             ? [product.imageUrl]
-            : [];
-            console.log("Product name:", product.name);
-            console.log("Images received:", product.images);
-            console.log("Image URLs:", productImages);
+            : []
+
+            {/*mrp calculation*/}
+            const mrp = Number(product.mrp ?? product.price)
+            const sellingPrice = Number(product.price)
+
+            const discount = mrp > sellingPrice
+                ? Math.round(((mrp - sellingPrice) / mrp) * 100)
+                : 0;
+            
 
     return (
         <div className="product-card" key={product._id}>
@@ -169,8 +175,24 @@ function ViewProducts() {
                                         {product.description || "No description provided."}
                                     </p>
 
-                                    <div className="product-price">
-                                        ₹{product.price ?? product.priceCents}
+                                    <div className="product-pricing">
+
+                                        <div className="product-price">
+                                            ₹{sellingPrice.toLocaleString("en-IN")}
+                                        </div>
+
+                                        {discount > 0 && (
+                                            <div className="product-discount-details">
+                                                <span className="product-mrp">
+                                                    ₹{mrp.toLocaleString("en-IN")}
+                                                </span>
+
+                                                <span className="product-discount-badge">
+                                                    {discount}% OFF
+                                                </span>
+                                            </div>
+                                        )}
+
                                     </div>
 
                                     <div className="product-stock">
