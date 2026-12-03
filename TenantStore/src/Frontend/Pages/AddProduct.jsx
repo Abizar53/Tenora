@@ -326,7 +326,7 @@ function handleApplySuggestion(field, value) {
                 type="number"
                 placeholder="999"
                 min="10"
-                step="10"
+                step="0.01"
                 value={product.mrp}
                 onChange={handleChange}
                 required
@@ -341,7 +341,7 @@ function handleApplySuggestion(field, value) {
                 type="number"
                 placeholder="799"
                 min="10"
-                step="10"
+                step="0.01"
                 value={product.price}
                 onChange={handleChange}
                 required
