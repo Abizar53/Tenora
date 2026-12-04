@@ -341,3 +341,38 @@
         align-items: stretch;
     }
 }
+
+
+.product-pricing {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 14px 0;
+}
+
+.product-price {
+    font-size: 23px;
+    font-weight: 700;
+    color: #17233f;
+}
+
+.product-discount-details {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-mrp {
+    font-size: 14px;
+    color: #888;
+    text-decoration: line-through;
+}
+
+.product-discount-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: #218653;
+    background: #e6f5ec;
+    padding: 4px 8px;
+    border-radius: 5px;
+}
