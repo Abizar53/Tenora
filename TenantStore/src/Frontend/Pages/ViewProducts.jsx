@@ -6,7 +6,7 @@ function ViewProducts() {
     const navigate=useNavigate()
 
     const [ products, setproducts ] = useState([])
-    const [ loading, setloading ] = useState()
+    const [ loading, setloading ] = useState(true)
     const [message, setmessage] = useState()
 
     useEffect(() => {
@@ -100,13 +100,13 @@ function ViewProducts() {
 
                        {products.map((product) => {
 
-    const productImages = product.images?.length > 0
-        ? product.images.map((image) => image.url)
-        : product.imageUrl
-            ? [product.imageUrl]
-            : []
+            const productImages = product.images?.length > 0
+                ? product.images.map((image) => image.url)
+                : product.imageUrl
+                    ? [product.imageUrl]
+                    : []
 
-            {/*mrp calculation*/}
+            
             const mrp = Number(product.mrp ?? product.price)
             const sellingPrice = Number(product.price)
 
