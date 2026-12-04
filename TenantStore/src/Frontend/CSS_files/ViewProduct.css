@@ -216,12 +216,6 @@
     overflow-wrap: anywhere;
 }
 
-.product-price {
-    margin-bottom: 14px;
-    color: #17243A;
-    font-size: 21px;
-    font-weight: 700;
-}
 
 /* Stock */
 .product-stock {
@@ -343,6 +337,7 @@
 }
 
 
+/* Product Pricing */
 .product-pricing {
     display: flex;
     flex-direction: column;
@@ -353,7 +348,7 @@
 .product-price {
     font-size: 23px;
     font-weight: 700;
-    color: #17233f;
+    color: #17243A;
 }
 
 .product-discount-details {
@@ -364,15 +359,15 @@
 
 .product-mrp {
     font-size: 14px;
-    color: #888;
+    color: #9299A3;
     text-decoration: line-through;
 }
 
 .product-discount-badge {
     font-size: 12px;
     font-weight: 700;
-    color: #218653;
-    background: #e6f5ec;
+    color: #287A43;
+    background: #E6F4EA;
     padding: 4px 8px;
     border-radius: 5px;
 }
