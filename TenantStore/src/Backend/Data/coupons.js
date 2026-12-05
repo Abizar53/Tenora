@@ -106,10 +106,10 @@ const couponSchema = new mongoose.Schema({
 });
 
 
-// Validate relationships between coupon fields
-couponSchema.pre("validate", function () {
-
-    if (this.startDate && this.expiryDate &&
+// Validate relationships between coupon fields before saving to the database
+couponSchema.pre("validate", function () {  // .pre registers middleware to run before validation, "Validate":means the middleware runs before Mongoose performs its normal schema validation
+        // this refers to the current coupon document being validated
+    if (this.startDate && this.expiryDate &&   // Check if both dates are provided
         this.expiryDate <= this.startDate) {
         this.invalidate(
             "expiryDate",
