@@ -105,4 +105,67 @@ async function addCoupon(request, response) {
                 });
             }
         }
-       
+        // 7. Create coupon
+        const newCoupon = new couponModel({
+
+            code: code.trim().toUpperCase(),
+
+            discountType,
+            discountValue: Number(discountValue),
+
+            minOrderAmount: minOrderAmount ?? 0,
+            maxDiscountAmount: maxDiscountAmount ?? null,
+
+            startDate: new Date(startDate),
+            expiryDate: new Date(expiryDate),
+
+            usageLimit: Number(usageLimit),
+
+            usedCount: 0,
+            isActive: false,
+
+            applicableTo: target,
+
+            productIds: target === "products" ? selectedProducts : [],
+            categories: target === "categories" ? selectedCategories : [],
+
+            // Never accept tenantId from frontend
+            tenantId: request.tenant.id
+        });
+
+        const savedCoupon = await newCoupon.save();
+
+        // 8. Success response
+        return response.status(201).json({
+            message: "Coupon created successfully.",
+            coupon: savedCoupon
+        });
+
+    } catch (error) {
+
+        console.error("Create coupon error:", error);
+
+        if (error.code === 11000) {
+            return response.status(409).json({
+                message: "This coupon code already exists."
+            });
+        }
+
+        if (
+            error.name === "ValidationError" ||
+            error.name === "CastError" ||
+            error instanceof SyntaxError
+        ) {
+            return response.status(400).json({
+                message: error.message || "Invalid coupon data."
+            });
+        }
+
+        return response.status(500).json({
+            message: "Unable to create coupon."
+        });
+    }
+}
+
+export default addCoupon
+        
