@@ -27,7 +27,7 @@
 
     const expressApp = express()
     expressApp.use(express.json())
-    expressApp.use("/api/coupons", couponRoutes) 
+    expressApp.use("/api/coupons", couponRoutes)
         
     const server=http.createServer((request,response)=>{
         console.log("Incoming request:", request.method, request.url)
